@@ -38,12 +38,11 @@ Ex.)
 @RequestMapping(value="/sample/openBoardList.do")
 public ModelAndView openBoardList(CommandMap commandMap) throws Exception{
     	ModelAndView mv = new ModelAndView("/board/boardList");
-    	
     	List<Map<String,Object>> list = sampleService.selectBoardList(commandMap.getMap());
     	mv.addObject("list", list);
-    	
     	return mv;
     }
+
 <JSP>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <!DOCTYPE html>
