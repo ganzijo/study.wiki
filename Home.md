@@ -1,4 +1,4 @@
-## 1.JSP에서 자바 사용하기
+## 1. JSP에서 자바 사용하기
 ### JSP에서 임시적 변수 사용
 내용
 ### JSP에서 자바를 사용하지 말아야 하는 이유
@@ -6,7 +6,7 @@
 2) 프리젠테이션 로직과 비즈니스 로직이 혼재되어 있기 때문에 개발자와 디자이너의 분리된 작업이 어려워진다.
 3) JSP페이지의 코드가 복잡해져 유지보수 하기 어려워진다.
 
-## 2.Servlet과 JSP의 결합
+## 2. Servlet과 JSP의 결합
 ### 배포 서술자(DD, web.xml)
 배포 서술자 : Servlet 과 JSP를 어떻게 실행하느냐에 관한 많은 정보 포함한다.
 사용시 이점 : 
@@ -32,10 +32,39 @@
 - security-constraint : 특정 Url이 보호하도록 지정하는 역할(Login-config와 연결하여 사용)
 ------------- 추가 내용 <<<<
 ## Servlet에서 JSP로 요청 전달
-1) RequestMapping 이용한 방법( 이 방법은 ajax 가 함께 사용되어야 함? )
-2) ServletContext 이용한 방법( RequestDispatcher view = request.getServletContext().getRequestDispatcher("/example.jsp) )
-3) ServletRequest 이용한 방법( RequestDispatcher view = request.getRequestDispatcher("example.jsp") )
-------------- 추가 내용 <<<<
+1) RequestMapping 이용한 방법
+Ex.) 
+<Java>
+@RequestMapping(value="/sample/openBoardList.do")
+public ModelAndView openBoardList(CommandMap commandMap) throws Exception{
+    	ModelAndView mv = new ModelAndView("/board/boardList");
+    	
+    	List<Map<String,Object>> list = sampleService.selectBoardList(commandMap.getMap());
+    	mv.addObject("list", list);
+    	
+    	return mv;
+    }
+<JSP>
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<!DOCTYPE html>
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title></title>
+</head>
+<body>
+	<jsp:forward page="/sample/openBoardList.do"/>
+</body>
+</html>
+
+2) ServletContext 이용한 방법
+Request를 넘길 자원에 대한 경로를 인자로 설정하며, 반드시 절대경로인 (/) 만 사용 가능
+Ex.) RequestDispatcher view = request.getServletContext().getRequestDispatcher("/example.jsp) 
+
+3) ServletRequest 이용한 방법
+Request를 넘길 자원에 대한 경로를 인자로 설정하며, 상대경로와 절대경로 모두 사용 가능
+Ex.) RequestDispatcher view = request.getRequestDispatcher("example.jsp")
+
 ## JSPX 란 무엇인가?
 JSPX는 자바 rich interactive web application 개발을 쉽게하기 위해서
 2008년도에 자바 커뮤니티인 java.net에서 소개가 되었다.
