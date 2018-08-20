@@ -34,7 +34,7 @@
 ## Servlet에서 JSP로 요청 전달
 1) RequestMapping 이용한 방법
 Ex.) Test.class
-
+"
 @RequestMapping(value="/sample/openBoardList.do")
 public ModelAndView openBoardList(CommandMap commandMap) throws Exception{
     	ModelAndView mv = new ModelAndView("/board/boardList");
@@ -42,9 +42,9 @@ public ModelAndView openBoardList(CommandMap commandMap) throws Exception{
     	mv.addObject("list", list);
     	return mv;
     }
-
+"
 Test.jsp
-
+"
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <!DOCTYPE html>
 <html>
@@ -56,7 +56,7 @@ Test.jsp
 	<jsp:forward page="/sample/openBoardList.do"/>
 </body>
 </html>
-
+"
 2) ServletContext 이용한 방법
 Request를 넘길 자원에 대한 경로를 인자로 설정하며, 반드시 절대경로인 (/) 만 사용 가능
 Ex.) RequestDispatcher view = request.getServletContext().getRequestDispatcher("/example.jsp) 
