@@ -33,8 +33,8 @@
 ------------- 추가 내용 <<<<
 ## Servlet에서 JSP로 요청 전달
 1) RequestMapping 이용한 방법
-Ex.) 
-<Java>
+Ex.) Test.class
+
 @RequestMapping(value="/sample/openBoardList.do")
 public ModelAndView openBoardList(CommandMap commandMap) throws Exception{
     	ModelAndView mv = new ModelAndView("/board/boardList");
@@ -43,7 +43,8 @@ public ModelAndView openBoardList(CommandMap commandMap) throws Exception{
     	return mv;
     }
 
-<JSP>
+Test.jsp
+
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <!DOCTYPE html>
 <html>
