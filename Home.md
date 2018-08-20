@@ -30,12 +30,12 @@
 - error-page : Http 상태코드가 반환되거나 예외가 발생했을 때 그 내용을 출력하는 페이지
 - welcome-file-list : Url이 파일명이 아닌 디렉토리명으로 받았을 경우 기본적으로 불러올 파일명을 지정하는데 사용
 - security-constraint : 특정 Url이 보호하도록 지정하는 역할(Login-config와 연결하여 사용)
-
+------------- 추가 내용 <<<<
 ## Servlet에서 JSP로 요청 전달
 1) RequestMapping 이용한 방법( 이 방법은 ajax 가 함께 사용되어야 함? )
 2) ServletContext 이용한 방법( RequestDispatcher view = request.getServletContext().getRequestDispatcher("/example.jsp) )
 3) ServletRequest 이용한 방법( RequestDispatcher view = request.getRequestDispatcher("example.jsp") )
-
+------------- 추가 내용 <<<<
 ## JSPX 란 무엇인가?
 JSPX는 자바 rich interactive web application 개발을 쉽게하기 위해서
 2008년도에 자바 커뮤니티인 java.net에서 소개가 되었다.
