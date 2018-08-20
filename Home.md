@@ -32,36 +32,11 @@
 - security-constraint : 특정 Url이 보호하도록 지정하는 역할(Login-config와 연결하여 사용)
 ------------- 추가 내용 <<<<
 ## Servlet에서 JSP로 요청 전달
-1) RequestMapping 이용한 방법
-Ex.) Test.class
-"
-@RequestMapping(value="/sample/openBoardList.do")
-public ModelAndView openBoardList(CommandMap commandMap) throws Exception{
-    	ModelAndView mv = new ModelAndView("/board/boardList");
-    	List<Map<String,Object>> list = sampleService.selectBoardList(commandMap.getMap());
-    	mv.addObject("list", list);
-    	return mv;
-    }
-"
-Test.jsp
-"
-<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
-<!DOCTYPE html>
-<html>
-<head>
-  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-  <title></title>
-</head>
-<body>
-	<jsp:forward page="/sample/openBoardList.do"/>
-</body>
-</html>
-"
-2) ServletContext 이용한 방법
+1) ServletContext 이용한 방법
 Request를 넘길 자원에 대한 경로를 인자로 설정하며, 반드시 절대경로인 (/) 만 사용 가능
 Ex.) RequestDispatcher view = request.getServletContext().getRequestDispatcher("/example.jsp) 
 
-3) ServletRequest 이용한 방법
+2) ServletRequest 이용한 방법
 Request를 넘길 자원에 대한 경로를 인자로 설정하며, 상대경로와 절대경로 모두 사용 가능
 Ex.) RequestDispatcher view = request.getRequestDispatcher("example.jsp")
 
