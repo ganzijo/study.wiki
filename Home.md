@@ -33,7 +33,8 @@
 
 ## Servlet에서 JSP로 요청 전달
 1) RequestMapping 이용한 방법( 이 방법은 ajax 가 함께 사용되어야 함? )
-2) getServletContext().getRequestDispatcher() 이용한 방법
+2) ServletContext 이용한 방법( RequestDispatcher view = request.getServletContext().getRequestDispatcher("/example.jsp) )
+3) ServletRequest 이용한 방법( RequestDispatcher view = request.getRequestDispatcher("example.jsp") )
 
 ## JSPX 란 무엇인가?
 JSPX는 자바 rich interactive web application 개발을 쉽게하기 위해서
@@ -49,3 +50,4 @@ Http Response를 반환해주는 구조를 가지고 있다.
 
 
 
+** 참고 사이트 : http://diyall.tistory.com/603
