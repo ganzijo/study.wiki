@@ -9,6 +9,7 @@
 ## 2. Servlet과 JSP의 결합
 ### 배포 서술자(DD, web.xml)
 배포 서술자 : Servlet 과 JSP를 어떻게 실행하느냐에 관한 많은 정보 포함한다.
+
 사용시 이점 : 
 1) 이미 테스트 된 소스 코드에 대한 수정 최소화
 2) 소스 코드가 없더라도, 애플리케이션을 목적에 맞게 수정 가능
@@ -33,10 +34,12 @@
 ------------- 추가 내용 <<<<
 ## Servlet에서 JSP로 요청 전달
 1) ServletContext 이용한 방법
+
 Request를 넘길 자원에 대한 경로를 인자로 설정하며, 반드시 절대경로인 (/) 만 사용 가능
 Ex.) RequestDispatcher view = request.getServletContext().getRequestDispatcher("/example.jsp) 
 
 2) ServletRequest 이용한 방법
+
 Request를 넘길 자원에 대한 경로를 인자로 설정하며, 상대경로와 절대경로 모두 사용 가능
 Ex.) RequestDispatcher view = request.getRequestDispatcher("example.jsp")
 
