@@ -36,11 +36,13 @@
 1) ServletContext 이용한 방법
 
 Request를 넘길 자원에 대한 경로를 인자로 설정하며, 반드시 절대경로인 (/) 만 사용 가능
+
 Ex.) RequestDispatcher view = request.getServletContext().getRequestDispatcher("/example.jsp) 
 
 2) ServletRequest 이용한 방법
 
 Request를 넘길 자원에 대한 경로를 인자로 설정하며, 상대경로와 절대경로 모두 사용 가능
+
 Ex.) RequestDispatcher view = request.getRequestDispatcher("example.jsp")
 
 ## JSPX 란 무엇인가?
