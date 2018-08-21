@@ -1,6 +1,6 @@
 ## 1. JSP에서 자바 사용하기
 ### JSP에서 임시적 변수 사용
-내용
+![](https://4.bp.blogspot.com/-6nWGz9dtZbU/WLuA5cy7cZI/AAAAAAAAALY/LvDxAp3aPJEQOWfT_0JsUyX3O7iz845agCLcB/s640/JSP1_1.PNG)
 ### JSP에서 자바를 사용하지 말아야 하는 이유
 1) JSP페이지에서 프리젠테이션 로직과 비즈니스 로직을 모두 포함하기 때문에 JSP페이지가 너무 복잡해 진다.
 2) 프리젠테이션 로직과 비즈니스 로직이 혼재되어 있기 때문에 개발자와 디자이너의 분리된 작업이 어려워진다.
