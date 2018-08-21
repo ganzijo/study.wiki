@@ -1,6 +1,7 @@
 ## 1. JSP에서 자바 사용하기
 ### JSP에서 임시적 변수 사용
 1) 스크립틀릿(<%자바 소스코드 %>) : JSP 내에서 자바코드 사용
+2) 표현식(<%=값 또는 변수 %>) : 보통 출력문을 의미
 ![](https://4.bp.blogspot.com/-6nWGz9dtZbU/WLuA5cy7cZI/AAAAAAAAALY/LvDxAp3aPJEQOWfT_0JsUyX3O7iz845agCLcB/s640/JSP1_1.PNG)
 ### JSP에서 자바를 사용하지 말아야 하는 이유
 1) JSP페이지에서 프리젠테이션 로직과 비즈니스 로직을 모두 포함하기 때문에 JSP페이지가 너무 복잡해 진다.
